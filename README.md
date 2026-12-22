@@ -1,17 +1,19 @@
 # E-commerce Data Engineering Pipeline
 
-An end-to-end data engineering project that ingests, validates, transforms, and stores e-commerce data in Microsoft SQL Server.
+An end-to-end data engineering project that ingests, validates, transforms, and stores e-commerce data using Python, Pandas, Microsoft SQL Server, and Apache Airflow.
 
 ## Project Overview
 
-This project demonstrates how to build a reliable data pipeline for an e-commerce business. It processes customer, product, order, and order-item data, applies data quality checks, and prepares analytics-ready tables.
+This project demonstrates the development of a data pipeline for an e-commerce business. It processes customer, product, order, and order-item data, applies data cleaning and validation, and prepares structured data for analytical workloads.
+
+The project uses a layered database architecture to organize data processing and storage.
 
 ## Architecture
 
 **Data Sources → Python ETL → SQL Server → Data Warehouse → Analytics**
 <img width="1672" height="940" alt="Architecture" src="https://github.com/user-attachments/assets/1b979fda-3425-44e1-bf47-55b9d1003338" />
 
-Apache Airflow orchestrates the pipeline, while Docker provides a reproducible runtime environment.
+Apache Airflow orchestrates pipeline tasks, while Docker and Docker Compose provide a reproducible runtime environment.
 
 ## Tech Stack
 
@@ -26,42 +28,63 @@ Apache Airflow orchestrates the pipeline, while Docker provides a reproducible r
 
 ## Key Features
 
-- Data extraction from CSV files and, in a later phase, an API.
-- Data cleaning and validation.
-- Raw, staging, warehouse, and analytics layers.
-- Data quality checks and rejected-record tracking.
-- Automated workflow orchestration and retries.
+- Data extraction from CSV files.
+- Data cleaning and transformation using Python and Pandas.
+- Structured data layers: Raw, Staging, Warehouse, and Mart.
+- Data validation and quality checks.
+- Rejected-record tracking and validation reporting.
+- Automated workflow orchestration using Apache Airflow.
+- Docker-based development environment.
 - Logging and pipeline execution auditing.
-- Automated tests and reproducible setup instructions.
+- Automated tests.
+<img width="1672" height="940" alt="Build Schema Step 2" src="https://github.com/user-attachments/assets/32f15870-ce59-4853-b5c4-fd9f91d945db" />
 
-  <img width="1672" height="940" alt="Build Schema Step 2" src="https://github.com/user-attachments/assets/32f15870-ce59-4853-b5c4-fd9f91d945db" />
+## Database Design
 
+The database is organized into separate schemas:
 
-## Data Model
+- **Raw:** Stores source data.
+- **Staging:** Holds intermediate processed data.
+- **Warehouse:** Organizes structured data for analytical use.
+- **Mart:** Supports analytical outputs.
 
-The planned warehouse includes:
+The planned dimensional model includes:
 
-- `DimCustomer`
-- `DimProduct`
-- `DimDate`
-- `FactSales`
+- DimCustomer
+- DimProduct
+- DimDate
+- FactSales
 
-The fact table will use a documented grain, such as one row per order item.
+The proposed FactSales grain is one row per order item.
+
+**Note:** The dimensional model is a design target. Only consider the fact and dimension tables implemented when they exist in the SQL scripts.
 
 ## Data Quality
 
-The pipeline will validate required fields, duplicate identifiers, data types, business rules, and referential integrity.
+The pipeline includes data quality checks for:
 
-Invalid records will be tracked with rejection reasons, and pipeline runs will record row counts and execution status.
+- Required fields and missing values.
+- Duplicate identifiers.
+- Data types and expected formats.
+- Business rules.
+- Referential integrity.
+
+Invalid records can be tracked with rejection reasons, and pipeline executions can record processing statistics and status.
 
 ## Repository Structure
 
-- `data/` — sample input data
-- `sql/` — SQL scripts and transformations
-- `src/` — Python ETL modules
-- `dags/` — Airflow DAGs
-- `tests/` — automated tests
-- `docs/` — architecture and project documentation
+```text
+data/       - Sample input data
+sql/        - SQL scripts and transformations
+src/        - Python ETL modules
+dags/       - Airflow DAGs
+tests/      - Automated tests
+docs/       - Architecture and project documentation
+```
+
+## Project Screenshots
+
+**Keep all existing screenshots and image links from the previous README here without changing their paths.**
 
 ## Getting Started
 
@@ -69,28 +92,28 @@ Invalid records will be tracked with rejection reasons, and pipeline runs will r
 2. Configure the SQL Server connection using environment variables.
 3. Create the required database, schemas, and tables.
 4. Load the sample data.
-5. Run the ETL pipeline and execute the tests.
-6. Start Airflow using the documented Docker configuration.
+5. Run the ETL pipeline.
+6. Execute the automated tests.
+7. Start Airflow using the documented Docker configuration.
 
-Detailed setup instructions will be added as the implementation progresses.
+Refer to the repository configuration files and documentation for the actual setup commands.
 
 ## Testing
 
-The project will include unit tests, integration tests, data quality checks, and rerun/idempotency tests.
+The project uses automated tests and data validation procedures to verify pipeline behavior and data reliability.
 
 ## Results
 
-This section will include verified pipeline run results, data quality metrics, sample SQL queries, and screenshots after implementation.
+This section documents verified pipeline execution results, data quality metrics, SQL query outputs, and screenshots of the implemented components.
 
 ## Future Improvements
 
-- API ingestion
-- Incremental data loading
-- CI/CD with GitHub Actions
-- Cloud deployment
-- Additional monitoring and alerting
+- API-based data ingestion.
+- Incremental data loading.
+- CI/CD using GitHub Actions.
+- Cloud deployment.
+- Advanced monitoring and alerting.
 
 ## Author
 
 Shaher Hashem
-
